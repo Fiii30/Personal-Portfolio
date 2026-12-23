@@ -1,0 +1,492 @@
+/* ==============================
+   ABOUT SECTION
+================================ */
+
+.about-section {
+  background: var(--paper);
+  color: var(--ink);
+  overflow: clip;
+}
+
+.about-intro,
+.about-experience,
+.about-principles,
+.about-education {
+  padding: clamp(48px, 8vw, 120px) clamp(24px, 4vw, 64px);
+}
+
+/* ==============================
+   INTRODUCTION
+================================ */
+
+.about-intro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.about-heading {
+  grid-column: 1 / 3;
+}
+
+.about-heading .title {
+  margin-top: 48px;
+}
+
+.about-lead {
+  margin-top: 24px;
+  grid-column: 3 / 13;
+}
+
+.about-lead .lead {
+  max-width: 1100px;
+  margin: 0;
+}
+
+.about-description {
+  grid-column: 3 / 8;
+}
+
+.about-description p {
+  max-width: 560px;
+  margin: 0 0 20px;
+  opacity: 0.75;
+}
+
+.about-fact {
+  grid-column: 9 / 13;
+  align-self: start;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+
+.about-fact-text {
+  min-height: 100px;
+  margin: 24px 0;
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.about-fact-button {
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* ==============================
+   SECTION HEADING
+================================ */
+
+.about-section-heading {
+  margin-bottom: 48px;
+}
+
+.about-section-heading .sub-title {
+  margin: 24px 0 0;
+}
+
+/* ==============================
+   EXPERIENCE ACCORDION
+================================ */
+
+.experience-list {
+  border-top: 1px solid var(--hair);
+}
+
+.experience-item {
+  border-bottom: 1px solid var(--hair);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.experience-trigger {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 200px 1fr 48px;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.experience-title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.experience-title .cond {
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  line-height: 0.95;
+}
+
+.experience-company {
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+.experience-icon {
+  justify-self: end;
+  color: var(--accent);
+  font-size: 2rem;
+  font-weight: 300;
+}
+
+.experience-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms ease;
+}
+
+.experience-content.expanded {
+  grid-template-rows: 1fr;
+}
+
+.experience-content-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-left: 224px;
+}
+
+.experience-content.expanded .experience-content-inner {
+  padding-bottom: 32px;
+}
+
+.experience-content-inner > p {
+  max-width: 650px;
+  opacity: 0.75;
+}
+
+.experience-content-inner ul {
+  display: grid;
+  gap: 10px;
+  max-width: 700px;
+  padding-left: 20px;
+}
+
+.experience-content-inner li {
+  padding-left: 4px;
+}
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.about-chips span {
+  padding: 7px 10px;
+  border: 1px solid var(--hair);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+}
+
+/* Hover inversion */
+
+@media (hover: hover) and (pointer: fine) {
+  .experience-item:hover {
+    background: var(--ink);
+    color: var(--paper);
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .experience-item:hover .about-chips span {
+    border-color: var(--paper);
+  }
+}
+
+/* ==============================
+   SKILLS BAND
+================================ */
+
+.about-skills {
+  padding: clamp(48px, 8vw, 120px) clamp(24px, 4vw, 64px);
+}
+
+.skills-heading {
+  margin-bottom: 56px;
+}
+
+.skills-heading .sub-title {
+  margin-top: 24px;
+}
+
+.skills-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 4vw, 64px);
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--inv-hair);
+}
+
+.skills-tab {
+  position: relative;
+  padding: 0 0 18px;
+  background: transparent;
+  border: 0;
+  color: var(--inv-fg);
+  font-family: "Archivo", sans-serif;
+  font-size: clamp(1.7rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  opacity: 0.35;
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.skills-tab.active {
+  opacity: 1;
+}
+
+.skills-tab.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 6px;
+  background: var(--accent);
+  content: "";
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--inv-hair);
+}
+
+.skill-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-info > span:first-child {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 600;
+}
+
+.skill-info .mono {
+  font-size: 0.65rem;
+  text-align: right;
+}
+
+.skill-level {
+  display: flex;
+  gap: 6px;
+}
+
+.skill-level span {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--inv-fg);
+}
+
+.skill-level span.filled {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.skills-note {
+  margin-top: 32px;
+  font-size: 0.65rem;
+}
+
+/* ==============================
+   PRINCIPLES
+================================ */
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.principle-item {
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+
+.principle-item h4 {
+  margin: 32px 0 16px;
+  font-size: 1.9rem;
+  line-height: 0.95;
+}
+
+.principle-item p {
+  max-width: 340px;
+  opacity: 0.7;
+}
+
+/* ==============================
+   EDUCATION
+================================ */
+
+.education-list {
+  border-top: 1px solid var(--hair);
+}
+
+.education-item {
+  display: grid;
+  grid-template-columns: 200px 1fr 48px;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.education-item h4 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.education-item p {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.education-item > span:last-child {
+  text-align: right;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 767px) {
+  .about-intro,
+  .about-experience,
+  .about-principles,
+  .about-education,
+  .about-skills {
+    padding: 64px 20px;
+  }
+
+  .about-intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+
+  .about-heading {
+    grid-column: 1 / 3;
+  }
+
+  .about-heading .title {
+    margin-top: 24px;
+  }
+
+  .about-lead {
+    grid-column: 1 / 3;
+  }
+
+  .about-description {
+    grid-column: 1 / 3;
+  }
+
+  .about-fact {
+    grid-column: 1 / 3;
+  }
+
+  .about-section-heading {
+    margin-bottom: 32px;
+  }
+
+  .experience-trigger {
+    grid-template-columns: 1fr 36px;
+    gap: 12px;
+    padding: 24px 0;
+  }
+
+  .experience-period {
+    grid-column: 1 / 2;
+    font-size: 0.7rem;
+  }
+
+  .experience-title {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+
+  .experience-icon {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .experience-content-inner {
+    padding-left: 0;
+  }
+
+  .skills-tabs {
+    gap: 20px;
+  }
+
+  .skills-tab {
+    font-size: 1.5rem;
+  }
+
+  .skills-list {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-info {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .principle-item h4 {
+    margin-top: 24px;
+  }
+
+  .education-item {
+    grid-template-columns: 1fr 32px;
+    gap: 12px;
+  }
+
+  .education-item > .mono:first-child {
+    grid-column: 1 / 2;
+  }
+
+  .education-item > div {
+    grid-column: 1 / 2;
+  }
+
+  .education-item > span:last-child {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-item,
+  .experience-content,
+  .skills-tab {
+    transition: none;
+  }
+}
