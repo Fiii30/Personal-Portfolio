@@ -137,7 +137,7 @@ function Hero() {
 
             {hasPhoto ? (
               <img
-                src="/my.jpg"
+                src="/my1.jpeg"
                 alt="Foto profil"
                 className="hero-photo"
                 onError={() => setHasPhoto(false)}

@@ -234,7 +234,7 @@
     grid-column: 7 / 13;
     grid-row: 1;
     align-self: end;
-    margin-top: 80px;
+    margin-top: 80px; 
   }
 
   .hero-information {
