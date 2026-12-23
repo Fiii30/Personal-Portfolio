@@ -13,7 +13,7 @@ const experiences = [
     technologies: ["React", "JavaScript", "Node.js", "Express"],
   },
   {
-    period: "2021 — 2024",
+    period: "Feb 2023 — Apr 2023",
     role: "IT INTERN",
     company: "PLN E",
     description:
@@ -27,7 +27,7 @@ const experiences = [
     technologies: ["Windows", "Networking", "Microsoft Excel"],
   },
   {
-    period: "PENGALAMAN KERJA",
+    period: "Aug 2025 — Aug 2026",
     role: "ADMIN GUDANG",
     company: "AHAS",
     description:
@@ -94,6 +94,27 @@ const principles = [
   },
 ];
 
+const education = [
+  {
+    id: "01",
+    period: "2024 — PRESENT",
+    institution: "UNIVERSITAS PAMULANG",
+    degree: "S1 Sistem Informasi",
+  },
+  {
+    id: "02",
+    period: "2026",
+    institution: "DUMBWAYS",
+    degree: "Full Stack Web Developer Course",
+  },
+  {
+    id: "03",
+    period: "2021 — 2024",
+    institution: "SMK MEDIA INFORMATIKA",
+    degree: "Rekayasa Perangkat Lunak",
+  },
+];
+
 const projects = [
   {
     id: "01",
@@ -146,7 +167,7 @@ const projects = [
     ],
     technologies: [
       "Next.js",
-      "TypeScript",
+      "TypeScript", 
       "Tailwind CSS",
       "Supabase",
       "PostgreSQL",
@@ -182,4 +203,4 @@ const projects = [
   },
 ];
 
-export { experiences, skillGroups, principles, randomFacts, projects };
+export { experiences, skillGroups, principles, randomFacts, projects, education };

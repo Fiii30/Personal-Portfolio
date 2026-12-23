@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./About.css";
-import { experiences, skillGroups, principles, randomFacts } from "../data";
+import { experiences, skillGroups, principles, randomFacts, education } from "../data";
 
 
 function About() {
@@ -194,23 +194,17 @@ function About() {
         </div>
 
         <div className="education-list">
+          {education.map((edu) => (
           <article className="education-item">
-            <span className="mono mute">2024 — PRESENT</span>
+            
+            <span className="mono mute">{edu.period}</span>
             <div>
-              <h4>UNIVERSITAS PAMULANG</h4>
-              <p>S1 Sistem Informasi</p>
+              <h4>{edu.institution}</h4>
+              <p>{edu.degree}</p>
             </div>
-            <span className="mono mute">01</span>
+            <span className="mono mute">{edu.id}</span>
           </article>
-
-          <article className="education-item">
-            <span className="mono mute">2021 — 2024</span>
-            <div>
-              <h4>SMK MEDIA INFORMATIKA</h4>
-              <p>Rekayasa Perangkat Lunak</p>
-            </div>
-            <span className="mono mute">02</span>
-          </article>
+          ))}
         </div>
       </div>
     </section>

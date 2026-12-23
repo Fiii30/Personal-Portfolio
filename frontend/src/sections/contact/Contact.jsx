@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Copy, ArrowUpRight } from "lucide-react";
 import "./Contact.css";
 
-const CONTACT_EMAIL = "your-email@example.com";
+const CONTACT_EMAIL = "wafiakrizky@gmail.com";
 
 function Contact() {
   const [copied, setCopied] = useState(false);
